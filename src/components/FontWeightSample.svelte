@@ -8,7 +8,7 @@
   export let fontFeatureSettings;
 </script>
 
-<section class="grid sample-setting">
+<section class="sample-setting">
   <p>Weight: {weight} <br /> Font size: {sampleFontSize}px</p>
   <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
   <div class="sample-box" style:background-color={backgroundColor} tabindex="0">
@@ -28,8 +28,13 @@
   @layer component {
     @layer sampleSetting {
       .sample-setting {
+        display: grid;
+        gap: var(--grid-gap, 1rem);
         grid-template-columns: 1fr 5fr;
         margin-bottom: 1rem;
+      }
+      .sample-setting > * {
+        min-inline-size: 0;
       }
       .sample-setting p {
         margin: 0;

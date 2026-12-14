@@ -1,2 +1,0 @@
-@layer base, a11y, i18n, component, utilities;
-@import url(wabi.min.css) layer(base);

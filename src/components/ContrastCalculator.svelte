@@ -138,10 +138,10 @@
   </div>
 
   <form on:submit|preventDefault={handleSubmit}>
-    <div class="grid color-selector">
+    <div class="color-selector">
       <div>
         <label for="textColor">テキストカラー</label>
-        <div class="grid color-set">
+        <div class="color-set">
           <input
             type="text"
             id="textColor"
@@ -160,12 +160,12 @@
           />
         </div>
       </div>
-      <button type="button" class="btn-swap primary" on:click={handleSwapColor}
+      <button type="button" class="btn-swap" on:click={handleSwapColor}
         >入替</button
       >
       <div>
         <label for="backgroundColor">バックグラウンドカラー</label>
-        <div class="grid color-set">
+        <div class="color-set">
           <input
             type="text"
             id="backgroundColor"
@@ -193,7 +193,7 @@
         on:change={handleChangeSampleText}>{sampleText}</textarea
       >
     </div>
-    <div class="grid font-selector">
+    <div class="font-selector">
       <div>
         <label for="fontType">表示フォント</label>
         <select id="fontType" on:change={handleFontFaceChange}>
@@ -408,21 +408,32 @@
 <style>
   @layer component {
     .color-selector {
-      grid-template-columns: auto 5rem auto;
+      display: grid;
+      gap: var(--grid-gap, 1rem);
+      grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
       align-items: end;
     }
+    .color-selector > *,
+    .color-set > *,
+    .font-selector > * {
+      min-inline-size: 0;
+    }
     .color-set {
+      display: grid;
+      gap: var(--grid-gap, 1rem);
       grid-template-columns: 3fr 1fr;
     }
     .font-selector {
+      display: grid;
+      gap: var(--grid-gap, 1rem);
       grid-template-columns: 2fr 1fr 1fr;
     }
     .btn-swap {
       white-space: nowrap;
-      max-height: 3rem;
     }
     .sampleTextArea {
-      height: 6rem;
+      block-size: 6rem;
+      field-sizing: fixed;
       font-size: 0.8rem;
     }
     .result {

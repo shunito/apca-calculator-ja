@@ -3,6 +3,7 @@ export interface Props {
   title: string;
 }
 
+import "wabi-css";
 import GoogleFont from "../components/GoogleFont.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -15,6 +16,7 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -22,7 +24,6 @@ const { title } = Astro.props;
       name="description"
       content="WCAG 3.0においてコントラスト比に関する新しい基準として提唱されているAPCAについて、日本語フォントでの表示を検証。"
     />
-    <link rel="stylesheet" href="/styles/global.css" />
     <!-- Google Tag Manager -->
     <script is:inline>
       (function (w, d, s, l, i) {
