@@ -6,9 +6,9 @@ const { title } = Astro.props;
 ---
 
 <header class="container">
-  <div class="grid">
+  <div class="header-top">
     <h1 class="page-title">{title}</h1>
-    <button class="secondary mode-changer">モード変更</button>
+    <button type="button" class="secondary mode-changer">モード変更</button>
   </div>
   <p class="visually-hidden mode-messanger" aria-live="polite"></p>
   <p class="information">
@@ -23,7 +23,6 @@ const { title } = Astro.props;
 </header>
 
 <script is:inline>
-  let _scheme = "light";
   const messanger = document.querySelector("p.mode-messanger");
   const button = document.querySelector("button.mode-changer");
 
@@ -33,31 +32,29 @@ const { title } = Astro.props;
       : "light";
   };
 
-  const applyScheme = () => {
-    document.querySelector("html").setAttribute("data-theme", _scheme);
+  const currentScheme = () => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    return attr === "light" || attr === "dark" ? attr : preferedColorScheme();
   };
 
-  const messageSchemeChange = () => {
-    let scheme = "";
+  const applyScheme = (scheme) => {
+    document.documentElement.setAttribute("data-theme", scheme);
+  };
+
+  const messageSchemeChange = (scheme) => {
     if (messanger) {
-      _scheme === "light" ? (scheme = "ライト") : (scheme = "ダーク");
-      messanger.textContent = `テーマを${scheme}モードに変更しました`;
+      const label = scheme === "light" ? "ライト" : "ダーク";
+      messanger.textContent = `テーマを${label}モードに変更しました`;
     }
   };
 
-  const init = () => {
-    if (button) {
-      button.addEventListener("click", () => {
-        _scheme === "light" ? (_scheme = "dark") : (_scheme = "light");
-        applyScheme();
-        messageSchemeChange();
-      });
-    }
-  };
-
-  init();
-  _scheme = preferedColorScheme();
-  applyScheme();
+  if (button) {
+    button.addEventListener("click", () => {
+      const nextScheme = currentScheme() === "light" ? "dark" : "light";
+      applyScheme(nextScheme);
+      messageSchemeChange(nextScheme);
+    });
+  }
 </script>
 
 <style>
@@ -66,13 +63,18 @@ const { title } = Astro.props;
       padding-top: 1rem;
       padding-bottom: 1rem;
     }
+    .header-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--grid-gap, 1rem);
+      align-items: start;
+    }
     .mode-changer {
       font-size: 80%;
-      width: 8rem;
-      max-height: 3rem;
-    }
-    .grid {
-      grid-template-columns: 5fr 1fr;
+      inline-size: 8rem;
+      white-space: nowrap;
+      margin-block-end: 0;
+      justify-self: end;
     }
 
     .information {

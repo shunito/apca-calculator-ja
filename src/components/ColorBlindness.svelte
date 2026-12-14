@@ -117,10 +117,10 @@
   </div>
 
   <form on:submit|preventDefault={handleSubmit}>
-    <div class="grid color-selector">
+    <div class="color-selector">
       <div>
         <label for="textColor">カラー(1)</label>
-        <div class="grid color-set">
+        <div class="color-set">
           <input
             type="text"
             id="textColor"
@@ -141,7 +141,7 @@
       </div>
       <div>
         <label for="backgroundColor">カラー(2)</label>
-        <div class="grid color-set">
+        <div class="color-set">
           <input
             type="text"
             id="backgroundColor"
@@ -401,10 +401,18 @@
 <style>
   @layer component {
     .color-selector {
-      grid-template-columns: auto auto;
+      display: grid;
+      gap: var(--grid-gap, 1rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: end;
     }
+    .color-selector > *,
+    .color-set > * {
+      min-inline-size: 0;
+    }
     .color-set {
+      display: grid;
+      gap: var(--grid-gap, 1rem);
       grid-template-columns: 3fr 1fr;
     }
     .font-selector {
