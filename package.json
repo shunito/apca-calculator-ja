@@ -16,29 +16,26 @@
     "preview": "astro preview",
     "astro": "astro",
     "prettier": "prettier --write ./src/",
-    "lint:html-dev": "run-s lint:astro lint:svelte",
+    "lint:html-dev": "npm run lint:astro && npm run lint:svelte",
     "lint:astro": "markuplint './src/**/*.astro'",
     "lint:svelte": "markuplint './src/**/*.svelte'",
     "lint:dist": "markuplint './dist/**/*.html'"
   },
   "dependencies": {
-    "@astrojs/svelte": "^3.1.0",
+    "@astrojs/svelte": "^9.1.7",
     "apca-w3": "^0.1.9",
-    "astro": "^2.10.5",
+    "astro": "^7.5.1",
     "color-blind": "^0.1.3",
-    "svelte": "^4.1.2"
+    "svelte": "^5.61.0"
   },
   "devDependencies": {
-    "@markuplint/astro-parser": "^3.9.0",
-    "@markuplint/svelte-parser": "^3.9.0",
-    "@types/apca-w3": "^0.1.0",
-    "cpx": "^1.5.0",
-    "eslint": "^8.46.0",
-    "markuplint": "^3.12.0",
-    "npm-run-all": "^4.1.5",
-    "prettier": "^3.0.1",
-    "prettier-plugin-astro": "^0.11.0",
-    "prettier-plugin-svelte": "^3.0.3",
-    "typescript": "^5.1.6"
+    "@markuplint/astro-parser": "^5.9.0",
+    "@markuplint/svelte-parser": "^5.9.0",
+    "@types/apca-w3": "^0.1.3",
+    "markuplint": "^5.9.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "typescript": "^6.0.3"
   }
 }

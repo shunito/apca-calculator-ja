@@ -7,14 +7,22 @@
     "markuplint:recommended"
   ],
   "rules": {
-    "invalid-attr": {
+    "no-unknown-attr": {
       "options": {
         "ignoreAttrNamePrefix": [
           "is:"
         ]
       }
-    },   
-    "character-reference":false
+    },
+    "no-disallowed-attr": {
+      "options": {
+        "ignoreAttrNamePrefix": [
+          "is:"
+        ]
+      }
+    },
+    "no-malformed-character-reference": false,
+    "no-unescaped-char": false
   },
   "nodeRules": [
     {
@@ -23,5 +31,5 @@
         "permitted-contents": false
       }
     }
-  ] 
+  ]
 }
